@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List Minu</title>
+    <!-- Style file -->
+    <link rel="stylesheet" href="master.css" />
+  </head>
+  <body>
+    <div class="home container">
+      <main>
+        <!-- Input Section -->
+        <div class="inputs">
+          <input type="text" placeholder="Write your task..." id="input" />
+          <input type="submit" value="Add" onclick="addTask()"/>
+        </div>
+        <!-- Nav bar -->
+        <div class="nav-bar">
+          <button>process</button>
+          <button>completed task</button>
+        </div>
+        <section class="tasks margin-top" id="showTask"></section>
+      </main>
+
+      <!-- Aside -->
+      <aside>
+        <div class="tasks-stats">
+          <div class="process">
+            <h1>In Process</h1>
+            <h1 id="process">0</h1>
+          </div>
+          <div class="completed">
+            <h1>Completed</h1>
+            <h1 id="completed">0</h1>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>

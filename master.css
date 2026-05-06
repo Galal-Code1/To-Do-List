@@ -1,0 +1,323 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* 
+-- mobile max-width = 767
+-- tablet max-width = 999
+-- laptop min-width 1000
+*/
+:root {
+  --background: #c0e1d2;
+  --shadow: black;
+  --input-color: #f6f4e8;
+  --button-color: #e5eee4;
+  --scroll-color: #f6f4e8;
+  --red-color: #dc9b9b;
+
+  --border-rad-content: 15px;
+  --border-content: 1px solid black;
+  --box-shdaow: -5px 5px 0 0 black;
+  --margin-top: 50px;
+  --mar-b-15: 15px;
+  --spacing: 15px;
+  --spacing-top: 35px;
+  --padd-20: 20px;
+}
+
+@font-face {
+  font-family: "bai jamjuree";
+  src: url("Bai_Jamjuree/BaiJamjuree-Regular.ttf");
+}
+body {
+  font-size: 16px;
+  font-family: "bai jamjuree";
+  background: var(--background);
+}
+
+.container {
+  width: 1200px;
+  margin: auto;
+}
+
+.pad-20 {
+  padding: 20px;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: 1fr 500px;
+}
+
+.home main {
+  margin-top: var(--margin-top);
+}
+
+.home main .inputs input:first-child {
+  padding: 20px;
+  border-radius: var(--border-rad-content);
+  border: var(--border-content);
+  box-shadow: var(--box-shdaow);
+  background: var(--input-color);
+  outline: none;
+  width: 80%;
+  font-size: 1.2em;
+}
+
+.home main .inputs input:first-child::placeholder {
+  color: black;
+}
+
+.home main .inputs input:last-child {
+  padding: 20px;
+  font-size: 1.2em;
+  border-radius: var(--border-rad-content);
+  box-shadow: var(--box-shdaow);
+  margin-left: var(--spacing);
+  border: var(--border-content);
+  background: var(--button-color);
+  cursor: pointer;
+  width: 15%;
+}
+
+.nav-bar {
+  display: none;
+  justify-content: center;
+  gap: 20px;
+  margin-top: var(--spacing-top);
+}
+
+.nav-bar button {
+  width: 100%;
+  outline: none;
+  border: var(--border-content);
+  border-radius: var(--border-rad-content);
+  background: var(--button-color);
+  padding: 20px;
+  box-shadow: var(--box-shdaow);
+  cursor: pointer;
+  font-size: 1.2em;
+}
+
+.home main .tasks {
+  margin-top: var(--margin-top);
+  height: 500px;
+  overflow-y: scroll;
+  padding: 0 5px;
+}
+
+/* Customize The Scroll Bar */
+.home main .tasks::-webkit-scrollbar {
+  width: 20px;
+  scroll-behavior: smooth;
+  scroll-padding-block: 90px;
+}
+
+.home main .tasks::-webkit-scrollbar-thumb {
+  background: var(--red-color);
+  border-radius: 50px;
+  width: 20px;
+  border: var(--border-content);
+}
+.home main .tasks::-webkit-scrollbar-track {
+  background: var(--input-color);
+  border-radius: var(--border-rad-content);
+  border: var(--border-content);
+}
+
+.home main .tasks .task {
+  display: flex;
+  align-items: center;
+  background: var(--input-color);
+  border-radius: var(--border-rad-content);
+  border: var(--border-content);
+  box-shadow: var(--box-shdaow);
+  padding: 20px;
+  width: 650px;
+  margin-bottom: var(--mar-b-15);
+}
+
+.home main .tasks .task .checkbox {
+  width: 45px;
+  height: 45px;
+  background: var(--red-color);
+  border: var(--border-content);
+  border-radius: var(--border-rad-content);
+  margin-right: var(--spacing);
+  cursor: pointer;
+}
+
+.home main .tasks .task .text {
+  font-size: 1.3em;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.home main .tasks .task > section {
+  flex: 1;
+}
+.home main .tasks .task .remove {
+  background: var(--red-color);
+  width: 54px;
+  cursor: pointer;
+  height: 22px;
+  border-radius: var(--border-rad-content);
+  border: var(--border-content);
+  justify-self: end;
+}
+
+.home aside {
+  margin: var(--margin-top);
+}
+
+.home aside .tasks-stats {
+  background: var(--input-color);
+  border: var(--border-content);
+  border-radius: var(--border-rad-content);
+  box-shadow: var(--box-shdaow);
+  padding: var(--padd-20);
+}
+.home aside .tasks-stats .process,
+.home aside .tasks-stats .completed {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--button-color);
+  margin-bottom: var(--mar-b-15);
+  border: var(--border-content);
+  border-radius: var(--border-rad-content);
+  cursor: pointer;
+  padding: 15px;
+}
+.home aside .tasks-stats .process h1,
+.home aside .tasks-stats .completed h1 {
+  font-size: 1.3em;
+  font-weight: 500;
+}
+
+/* For Mobile */
+
+@media (max-width: 500px) {
+  body {
+    font-size: 14px;
+    font-family: "bai jamjuree";
+    background: var(--background);
+  }
+  .home {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .home main .inputs input:first-child {
+    padding: 15px;
+    border-radius: var(--border-rad-content);
+    border: var(--border-content);
+    box-shadow: var(--box-shdaow);
+    background: var(--input-color);
+    outline: none;
+    width: 75%;
+    font-size: 1.2em;
+  }
+
+  .home main .inputs input:first-child::placeholder {
+    color: black;
+  }
+
+  .home main .inputs input:last-child {
+    padding: 15px;
+    font-size: 1.2em;
+    border-radius: var(--border-rad-content);
+    box-shadow: var(--box-shdaow);
+    margin-left: 5%;
+    border: var(--border-content);
+    background: var(--button-color);
+    cursor: pointer;
+    width: 15%;
+  }
+
+  .home main .tasks .task {
+    display: flex;
+    align-items: center;
+    background: var(--input-color);
+    border-radius: var(--border-rad-content);
+    border: var(--border-content);
+    box-shadow: var(--box-shdaow);
+    padding: 10px;
+    width: 100%;
+    margin-bottom: var(--mar-b-15);
+  }
+
+  .home main .tasks .task .checkbox {
+    width: 45px;
+    height: 45px;
+    background: var(--red-color);
+    border: var(--border-content);
+    border-radius: var(--border-rad-content);
+    margin-right: var(--spacing);
+    cursor: pointer;
+  }
+
+  .home main .tasks .task .text {
+    font-size: 1.3em;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .home main .tasks .task > section {
+    flex: 1;
+  }
+  .home main .tasks .task .remove {
+    background: var(--red-color);
+    width: 54px;
+    cursor: pointer;
+    height: 22px;
+    border-radius: var(--border-rad-content);
+    border: var(--border-content);
+    justify-self: end;
+  }
+
+  aside {
+    display: none;
+  }
+  .container {
+    width: 375px;
+    margin: auto;
+  }
+  .tasks-stats {
+    width: 100px;
+  }
+}
+
+/* For Tablet  */
+
+@media (min-width: 501px) and (max-width: 1024px) {
+  body {
+    font-size: 14px;
+  }
+  .container {
+    width: 750px;
+  }
+  .home {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+  }
+  .home aside {
+    margin: var(--margin-top) 20px;
+  }
+  .home aside{
+    font-size: 13px;
+  }
+  .home main .tasks .task {
+    display: flex;
+    align-items: center;
+    background: var(--input-color);
+    border-radius: var(--border-rad-content);
+    border: var(--border-content);
+    box-shadow: var(--box-shdaow);
+    padding: 10px;
+    width: 100%;
+    margin-bottom: var(--mar-b-15);
+  }
+
+}
